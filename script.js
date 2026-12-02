@@ -1,36 +1,11 @@
-const today = new Date();
-document.getElementById("today").textContent = today.toLocaleDateString("es-MX",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).toUpperCase();
-document.getElementById("year").textContent = today.getFullYear();
-
-const filterButtons = document.querySelectorAll(".filter");
-const cards = [...document.querySelectorAll(".news-card")];
-const searchInput = document.getElementById("searchInput");
-const noResults = document.getElementById("noResults");
-let currentFilter = "Todas";
-
-function updateNews(){
-  const term = searchInput.value.toLocaleLowerCase("es");
-  let visible = 0;
-  cards.forEach(card=>{
-    const category = card.dataset.category;
-    const content = (card.dataset.search + " " + card.innerText).toLocaleLowerCase("es");
-    const matchesFilter = currentFilter === "Todas" || category === currentFilter;
-    const matchesSearch = content.includes(term);
-    card.hidden = !(matchesFilter && matchesSearch);
-    if(!card.hidden) visible++;
-  });
-  noResults.hidden = visible !== 0;
-}
-filterButtons.forEach(button=>{
-  button.addEventListener("click",()=>{
-    filterButtons.forEach(b=>b.classList.remove("active"));
-    button.classList.add("active");
-    currentFilter = button.dataset.filter;
-    updateNews();
-  });
-});
-searchInput.addEventListener("input",updateNews);
-const menuToggle = document.getElementById("menuToggle");
-const nav = document.getElementById("mainNav");
-menuToggle.addEventListener("click",()=>nav.classList.toggle("open"));
-nav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>nav.classList.remove("open")));
+const slides=[...document.querySelectorAll(".slide")], dotsBox=document.getElementById("dots");let current=0;
+slides.forEach((s,i)=>{const b=document.createElement("button");b.setAttribute("aria-label","Mostrar imagen "+(i+1));b.addEventListener("click",()=>show(i));dotsBox.appendChild(b)});
+function show(i){current=(i+slides.length)%slides.length;slides.forEach((s,n)=>s.classList.toggle("active",n===current));[...dotsBox.children].forEach((b,n)=>b.classList.toggle("active",n===current))}
+document.getElementById("prev").addEventListener("click",()=>show(current-1));document.getElementById("next").addEventListener("click",()=>show(current+1));show(0);setInterval(()=>show(current+1),6000);
+const filters=[...document.querySelectorAll(".filter")],cards=[...document.querySelectorAll(".news-card")],search=document.getElementById("search");let category="Todas";
+function filterNews(){const q=search.value.toLocaleLowerCase("es");cards.forEach(c=>{const okCat=category==="Todas"||c.dataset.category===category;const okText=c.innerText.toLocaleLowerCase("es").includes(q);c.style.display=okCat&&okText?"":"none"})}
+filters.forEach(b=>b.addEventListener("click",()=>{category=b.dataset.filter;filters.forEach(x=>x.classList.toggle("active",x===b));filterNews()}));search.addEventListener("input",filterNews);
+document.querySelectorAll(".dropbtn").forEach(b=>b.addEventListener("click",()=>{const p=b.parentElement;document.querySelectorAll(".dropdown").forEach(d=>{if(d!==p)d.classList.remove("open")});p.classList.toggle("open")}));
+document.addEventListener("click",e=>{if(!e.target.closest(".dropdown"))document.querySelectorAll(".dropdown").forEach(d=>d.classList.remove("open"))});
+const menu=document.querySelector(".menu-toggle"),nav=document.querySelector(".nav");menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open))});nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menu.setAttribute("aria-expanded","false")}));
+document.getElementById("playAudio").addEventListener("click",()=>{const status=document.getElementById("audioStatus");if(!("speechSynthesis"in window)){status.textContent="Tu navegador no admite audio por voz.";return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance("Bienvenidas y bienvenidos a ESCIHU Noticias, la voz de nuestra comunidad universitaria. Aquí compartimos ideas, noticias, cultura, tecnología y experiencias que nos conectan.");u.lang="es-MX";u.rate=.92;u.onend=()=>status.textContent="Bienvenida finalizada.";speechSynthesis.speak(u);status.textContent="Reproduciendo bienvenida...";});

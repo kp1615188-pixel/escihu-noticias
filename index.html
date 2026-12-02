@@ -1,106 +1,103 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="ESCIHU Noticias: información, avisos y vida universitaria de la Escuela Superior de Ciencias y Humanidades.">
-  <title>ESCIHU Noticias | La comunidad se informa</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ESCIHU NOTICIAS: periódico digital de la comunidad universitaria.">
+<title>ESCIHU NOTICIAS | La voz de nuestra comunidad universitaria</title>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="topline"><div class="wrap top-inner"><span>EDICIÓN DIGITAL · PUEBLA, MÉXICO</span><span id="today"></span></div></div>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="#inicio" aria-label="ESCIHU Noticias, inicio">
-        <span class="brand-mark">E<span>N</span></span>
-        <span class="brand-name">ESCIHU <b>NOTICIAS</b><small>La comunidad se informa</small></span>
-      </a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
-      <nav id="mainNav">
-        <a href="#inicio" class="active">Inicio</a><a href="#noticias">Noticias</a><a href="#avisos">Avisos</a><a href="#comunidad">Comunidad</a><a href="#acerca">Acerca de</a>
-      </nav>
-      <a class="header-link" href="https://escihupuebla.edu.mx/" target="_blank" rel="noopener">Sitio oficial ↗</a>
-    </div>
-  </header>
+<header class="header">
+  <a class="brand" href="#inicio" aria-label="ESCIHU Noticias, inicio">
+    <span class="brand-icon">E<span>✦</span></span><span><b>ESCIHU</b><strong>NOTICIAS</strong><small>La voz de nuestra comunidad universitaria</small></span>
+  </a>
+  <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+  <nav class="nav" aria-label="Menú principal">
+    <a href="#inicio">Inicio</a>
+    <div class="dropdown"><button class="dropbtn">Noticias ▾</button><div class="submenu">
+      <a href="#noticias">Todas las noticias</a><a href="#academico">Académico</a><a href="#cultura">Cultura y deportes</a><a href="#tecnologia">Tecnología</a>
+    </div></div>
+    <div class="dropdown"><button class="dropbtn">Comunidad ▾</button><div class="submenu">
+      <a href="#vida">Vida estudiantil</a><a href="#participa">Participa</a><a href="#avisos">Avisos</a>
+    </div></div>
+    <div class="dropdown"><button class="dropbtn">Información ▾</button><div class="submenu">
+      <a href="#acerca">Acerca del periódico</a><a href="#faq">Preguntas frecuentes</a><a href="#contacto">Contacto</a>
+    </div></div>
+    <div class="dropdown"><button class="dropbtn">Legal ▾</button><div class="submenu">
+      <a href="#privacidad">Política de privacidad</a><a href="#terminos">Términos y condiciones</a>
+    </div></div>
+  </nav>
+</header>
 
-  <main id="inicio">
-    <section class="hero wrap">
-      <div class="hero-copy">
-        <div class="eyebrow"><span></span> PERIODISMO UNIVERSITARIO</div>
-        <h1>Lo que pasa en<br><em>nuestra comunidad.</em></h1>
-        <p>Un espacio para conocer los avisos, actividades, proyectos y acontecimientos de la Escuela Superior de Ciencias y Humanidades.</p>
-        <a class="primary-btn" href="#noticias">Explorar noticias <span>→</span></a>
-      </div>
-      <div class="hero-art" aria-label="Ilustración editorial de noticias universitarias">
-        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
-        <div class="art-paper"><div class="paper-top">EN · ACTUALIDAD</div><div class="paper-line long"></div><div class="paper-line"></div><div class="paper-photo"></div><div class="paper-line long"></div><div class="paper-line short"></div></div>
-        <div class="art-sticker">ESCIHU<br><b>AL DÍA</b></div>
-        <div class="art-dot dot-a"></div><div class="art-dot dot-b"></div>
-      </div>
-    </section>
+<main>
+<section id="inicio" class="hero">
+  <div class="hero-copy"><span class="eyebrow">PERIÓDICO DIGITAL UNIVERSITARIO</span>
+    <h1>La información que<br><em>nos conecta.</em></h1>
+    <p>Noticias, ideas, actividades y voces que dan vida a nuestra comunidad universitaria.</p>
+    <a class="btn" href="#noticias">Explorar noticias <span>→</span></a>
+  </div>
+  <div class="hero-mark"><div class="mark-paper"><b>EN</b><i></i><i></i><i></i><i></i></div><span>ESCIHU<br>NOTICIAS</span></div>
+</section>
 
-    <section class="ticker"><div class="wrap ticker-inner"><b>EN BREVE</b><span>Información académica · Actividades · Comunidad · Avisos importantes</span><span class="ticker-star">✳</span></div></section>
+<section class="carousel-section wrap">
+  <div class="section-head"><div><span class="eyebrow">EN PORTADA</span><h2>Historias que inspiran</h2></div><div class="carousel-controls"><button id="prev" aria-label="Imagen anterior">‹</button><button id="next" aria-label="Imagen siguiente">›</button></div></div>
+  <div class="carousel" aria-label="Carrusel de imágenes destacadas">
+    <article class="slide active"><img src="https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?auto=format&fit=crop&w=1500&q=85" alt="Estudiantes reunidos en un espacio académico"><div class="slide-caption"><span>COMUNIDAD</span><h3>Aprender también es compartir experiencias</h3><p>La colaboración y el intercambio de ideas fortalecen la vida universitaria.</p></div></article>
+    <article class="slide"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1500&q=85" alt="Persona trabajando con tecnología y computadora"><div class="slide-caption"><span>INNOVACIÓN</span><h3>Ideas digitales para transformar el futuro</h3><p>La tecnología abre nuevas oportunidades para aprender, crear y comunicar.</p></div></article>
+    <article class="slide"><img src="https://images.unsplash.com/photo-1517457373958-b7?auto=format&fit=crop&w=1500&q=85" alt="Actividad cultural y artística"><div class="slide-caption"><span>CULTURA</span><h3>La creatividad también forma parte del aprendizaje</h3><p>El arte y la expresión enriquecen nuestra formación integral.</p></div></article>
+    <div class="dots" id="dots" aria-label="Seleccionar diapositiva"></div>
+  </div>
+</section>
 
-    <section class="section wrap" id="noticias">
-      <div class="section-heading"><div><div class="eyebrow">MANTENTE INFORMADO</div><h2>Últimas noticias</h2></div><p>Historias y novedades de la vida universitaria.</p></div>
-      <div class="toolbar">
-        <div class="filters" id="filters">
-          <button class="filter active" data-filter="Todas">Todas</button>
-          <button class="filter" data-filter="Académico">Académico</button>
-          <button class="filter" data-filter="Avisos">Avisos</button>
-          <button class="filter" data-filter="Comunidad">Comunidad</button>
-          <button class="filter" data-filter="Eventos">Eventos</button>
-        </div>
-        <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Buscar noticias..." aria-label="Buscar noticias"></label>
-      </div>
-      <div class="news-grid" id="newsGrid">
-        <article class="news-card featured" data-category="Avisos" data-search="título suficiencia calendario exámenes semestre B agosto 2026">
-          <div class="news-visual visual-blue"><span class="visual-label">AVISO ESCOLAR</span><div class="visual-symbol">▤</div><span class="visual-date">13 AGO · 2026</span></div>
-          <div class="card-body"><div class="meta"><span class="category">Avisos</span><span>13 de agosto de 2026</span></div><h3>Calendario para exámenes a título de suficiencia</h3><p>La comunidad puede consultar el calendario correspondiente al semestre B del ciclo escolar 2025–2026. La publicación oficial indica aplicación del 18 al 20 de agosto de 2026.</p><a class="read-link" href="https://escihupuebla.edu.mx/" target="_blank" rel="noopener">Consultar sitio oficial <span>↗</span></a></div>
-        </article>
-        <article class="news-card" data-category="Avisos" data-search="exámenes extraordinarios calendario julio 2026">
-          <div class="news-visual visual-orange"><span class="visual-label">CONTROL ESCOLAR</span><div class="visual-symbol">▦</div><span class="visual-date">03 JUL · 2026</span></div>
-          <div class="card-body"><div class="meta"><span class="category">Avisos</span><span>3 de julio de 2026</span></div><h3>Publican calendario de exámenes extraordinarios</h3><p>En el portal institucional se publicó el calendario de exámenes extraordinarios del semestre B, con aplicación del 6 al 8 de julio de 2026.</p><a class="read-link" href="https://escihupuebla.edu.mx/" target="_blank" rel="noopener">Consultar sitio oficial <span>↗</span></a></div>
-        </article>
-        <article class="news-card" data-category="Comunidad" data-search="comunidad universitaria participación proyectos actividades muestra">
-          <div class="news-visual visual-green"><span class="visual-label">COMUNIDAD</span><div class="visual-symbol">✳</div><span class="visual-date">CONTENIDO DE MUESTRA</span></div>
-          <div class="card-body"><div class="meta"><span class="category">Comunidad</span><span>Nota de ejemplo</span></div><h3>La participación estudiantil fortalece la vida universitaria</h3><p>Este espacio puede presentar proyectos, experiencias y actividades realizadas por estudiantes y docentes de las distintas licenciaturas.</p><span class="sample-note">Texto de muestra · Reemplazar con información confirmada</span></div>
-        </article>
-        <article class="news-card" data-category="Académico" data-search="sistemas computacionales innovación tecnología aprendizaje muestra">
-          <div class="news-visual visual-purple"><span class="visual-label">INNOVACIÓN</span><div class="visual-symbol">⌘</div><span class="visual-date">CONTENIDO DE MUESTRA</span></div>
-          <div class="card-body"><div class="meta"><span class="category">Académico</span><span>Nota de ejemplo</span></div><h3>Ideas que conectan el aprendizaje con la tecnología</h3><p>Una sección para compartir trabajos académicos, prácticas, proyectos tecnológicos y experiencias de aprendizaje.</p><span class="sample-note">Texto de muestra · Reemplazar con información confirmada</span></div>
-        </article>
-        <article class="news-card" data-category="Eventos" data-search="eventos conferencias talleres actividades culturales muestra">
-          <div class="news-visual visual-pink"><span class="visual-label">AGENDA ESCIHU</span><div class="visual-symbol">✦</div><span class="visual-date">CONTENIDO DE MUESTRA</span></div>
-          <div class="card-body"><div class="meta"><span class="category">Eventos</span><span>Nota de ejemplo</span></div><h3>Un espacio para difundir las actividades del campus</h3><p>Publica aquí próximas conferencias, talleres, jornadas, encuentros culturales y actividades deportivas de la institución.</p><span class="sample-note">Texto de muestra · Reemplazar con información confirmada</span></div>
-        </article>
-        <article class="news-card" data-category="Académico" data-search="oferta educativa carreras licenciaturas ESCIHU">
-          <div class="news-visual visual-dark"><span class="visual-label">VIDA ACADÉMICA</span><div class="visual-symbol">✎</div><span class="visual-date">INFORMACIÓN INSTITUCIONAL</span></div>
-          <div class="card-body"><div class="meta"><span class="category">Académico</span><span>Información institucional</span></div><h3>Conoce las áreas de formación de ESCIHU</h3><p>Comunicación, Diseño Gráfico, Sistemas Computacionales, Lenguas Extranjeras y otras áreas forman parte de la oferta educativa publicada por la institución.</p><a class="read-link" href="https://escihupuebla.edu.mx/" target="_blank" rel="noopener">Ver oferta educativa <span>↗</span></a></div>
-        </article>
-      </div>
-      <p class="no-results" id="noResults" hidden>No se encontraron noticias con esa búsqueda.</p>
-    </section>
+<section id="noticias" class="wrap section">
+ <div class="section-head"><div><span class="eyebrow">ACTUALIDAD</span><h2>Noticias destacadas</h2></div><input id="search" class="search" placeholder="Buscar noticias..." aria-label="Buscar noticias"></div>
+ <div class="filters"><button class="filter active" data-filter="Todas">Todas</button><button class="filter" data-filter="Académico">Académico</button><button class="filter" data-filter="Cultura">Cultura</button><button class="filter" data-filter="Tecnología">Tecnología</button><button class="filter" data-filter="Comunidad">Comunidad</button></div>
+ <div class="news-grid" id="newsGrid">
+  <article class="news-card" data-category="Académico" id="academico"><img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=900&q=80" alt="Graduación universitaria"><div class="card-body"><span class="tag">ACADÉMICO</span><h3>La formación profesional se construye dentro y fuera del aula</h3><p>Los proyectos, las prácticas y el trabajo en equipo permiten relacionar los conocimientos con situaciones de la vida cotidiana.</p><a href="#acerca">Leer enfoque editorial →</a></div></article>
+  <article class="news-card" data-category="Cultura" id="cultura"><img src="https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=900&q=80" alt="Escenario de presentación artística"><div class="card-body"><span class="tag">CULTURA</span><h3>Arte y cultura: espacios para expresarnos</h3><p>La música, la danza, el diseño y otras expresiones creativas promueven la sensibilidad y la convivencia.</p><a href="#vida">Conocer más →</a></div></article>
+  <article class="news-card" data-category="Tecnología" id="tecnologia"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80" alt="Placa electrónica y componentes tecnológicos"><div class="card-body"><span class="tag">TECNOLOGÍA</span><h3>Innovación y pensamiento digital</h3><p>La programación, la inteligencia artificial y las herramientas digitales ofrecen recursos para resolver problemas y desarrollar nuevas ideas.</p><a href="#multimedia">Ver multimedia →</a></div></article>
+  <article class="news-card" data-category="Comunidad"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80" alt="Grupo de jóvenes conviviendo al aire libre"><div class="card-body"><span class="tag">COMUNIDAD</span><h3>Una comunidad que crece cuando participa</h3><p>Compartir iniciativas, proyectos y experiencias ayuda a crear vínculos y fortalecer el sentido de pertenencia.</p><a href="#participa">Participar →</a></div></article>
+ </div>
+ <p class="notice">Contenido editorial de muestra para el proyecto académico. Antes de publicar noticias como hechos reales, deben verificarse, fecharse y acompañarse de fuentes confiables.</p>
+</section>
 
-    <section class="notice-band" id="avisos"><div class="wrap notice-inner"><div class="notice-icon">!</div><div><div class="eyebrow">INFORMACIÓN IMPORTANTE</div><h2>Consulta siempre los avisos oficiales.</h2><p>Las fechas, trámites y disposiciones escolares pueden cambiar. Verifica la información directamente con ESCIHU.</p></div><a class="light-btn" href="https://escihupuebla.edu.mx/" target="_blank" rel="noopener">Ir al portal oficial ↗</a></div></section>
+<section id="avisos" class="blue-band"><div class="wrap"><span class="eyebrow light">TABLERO INFORMATIVO</span><h2>Avisos para tener presentes</h2>
+<table><thead><tr><th>Área</th><th>Información</th><th>Recomendación</th></tr></thead><tbody>
+<tr><td>Organización académica</td><td>Consulta con anticipación las fechas de entregas y evaluaciones indicadas por tus docentes.</td><td>Registra tus actividades en un calendario.</td></tr>
+<tr><td>Vida universitaria</td><td>Mantente atento a convocatorias, talleres y actividades culturales que se anuncien en tu comunidad.</td><td>Confirma fecha, horario y requisitos antes de asistir.</td></tr>
+<tr><td>Seguridad digital</td><td>Protege tus cuentas y evita compartir contraseñas o datos personales en sitios desconocidos.</td><td>Utiliza contraseñas seguras y verifica los enlaces.</td></tr>
+</tbody></table></div></section>
 
-    <section class="section wrap community" id="comunidad">
-      <div class="section-heading"><div><div class="eyebrow">SOMOS ESCIHU</div><h2>Una comunidad, muchas ideas.</h2></div><p>Un espacio para dar voz a quienes construyen la vida universitaria.</p></div>
-      <div class="community-grid">
-        <div class="community-card"><span>01 / TALENTO</span><div class="community-icon">✎</div><h3>Creatividad estudiantil</h3><p>Proyectos, diseños, investigaciones y propuestas desarrolladas en las aulas.</p></div>
-        <div class="community-card"><span>02 / APRENDIZAJE</span><div class="community-icon">⌘</div><h3>Experiencias académicas</h3><p>Conoce actividades, prácticas y aprendizajes de las diferentes carreras.</p></div>
-        <div class="community-card"><span>03 / ENCUENTRO</span><div class="community-icon">✳</div><h3>Vida universitaria</h3><p>Comparte eventos, logros y momentos que unen a nuestra comunidad.</p></div>
-      </div>
-    </section>
+<section id="vida" class="wrap section two-col"><div><span class="eyebrow">COMUNIDAD ESCIHU</span><h2>La vida estudiantil también se cuenta</h2><p>La experiencia universitaria está formada por aprendizajes, retos, amistades y proyectos. Esta sección propone dar espacio a las historias de estudiantes, docentes y colaboradores, así como a iniciativas que promuevan el respeto, la creatividad y la participación.</p><p>Queremos compartir entrevistas, recomendaciones de estudio, experiencias académicas, proyectos colaborativos y actividades que merezcan ser conocidas.</p><a class="text-link" href="#participa">Comparte una propuesta →</a></div><img class="feature-img" src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1100&q=85" alt="Estudiantes colaborando en una mesa de trabajo"></section>
 
-    <section class="about-section" id="acerca"><div class="wrap about-inner"><div><div class="eyebrow">¿QUÉ ES ESCIHU NOTICIAS?</div><h2>Información cercana,<br><em>comunidad conectada.</em></h2></div><p>ESCIHU Noticias es una propuesta de periódico digital universitario creada para reunir información académica, avisos y contenidos de interés para estudiantes, docentes y personal de la Escuela Superior de Ciencias y Humanidades. Este sitio es un proyecto informativo independiente y no representa un canal oficial de la institución.</p></div></section>
-  </main>
+<section id="participa" class="soft section"><div class="wrap two-col"><div><span class="eyebrow">TU VOZ CUENTA</span><h2>Participa en el periódico</h2><p>¿Tienes una idea, un proyecto, una actividad o una historia que compartir? ESCIHU NOTICIAS propone un espacio para recibir colaboraciones de la comunidad.</p><ul><li>Envía una propuesta de tema o entrevista.</li><li>Comparte fotografías propias con autorización.</li><li>Incluye datos verificables y una breve descripción.</li><li>Respeta la privacidad y los derechos de las personas.</li></ul><a class="btn" href="mailto:escihunoticias.proyecto@gmail.com?subject=Colaboración%20ESCIHU%20NOTICIAS">Enviar propuesta por correo</a><p class="small">Correo demostrativo del proyecto: reemplázalo por una dirección de contacto que administres.</p></div><div class="quote-card"><b>“La información cobra sentido cuando se comparte con responsabilidad.”</b><span>ESCIHU NOTICIAS</span></div></div></section>
 
-  <footer><div class="wrap footer-main"><div class="brand footer-brand"><span class="brand-mark">E<span>N</span></span><span class="brand-name">ESCIHU <b>NOTICIAS</b><small>La comunidad se informa</small></span></div><div class="footer-copy"><p>Proyecto de periódico digital universitario.</p><a href="https://escihupuebla.edu.mx/" target="_blank" rel="noopener">Escuela Superior de Ciencias y Humanidades ↗</a></div><div class="footer-contact"><b>Contacto institucional</b><span>informes@escihupuebla.edu.mx</span><span>(222) 242 6627</span></div></div><div class="wrap footer-bottom"><span>© <span id="year"></span> ESCIHU Noticias · Proyecto académico</span><span>La información oficial se consulta en los canales de ESCIHU.</span></div></footer>
+<section id="multimedia" class="wrap section">
+ <div class="section-head"><div><span class="eyebrow">CONTENIDO MULTIMEDIA</span><h2>Escucha y mira</h2></div></div>
+ <div class="media-grid">
+  <article class="media-card"><div class="media-icon">♫</div><h3>Audio de bienvenida</h3><p>Reproduce una breve bienvenida generada por el navegador para presentar el periódico.</p><button class="btn" id="playAudio">▶ Reproducir bienvenida</button><p class="small" id="audioStatus" aria-live="polite">El audio utiliza la función de voz del navegador.</p></article>
+  <article class="media-card"><div class="media-icon">▶</div><h3>Video de aprendizaje</h3><p>Video de demostración sobre el aprendizaje y la creatividad. Puedes reproducirlo desde esta página.</p><video controls preload="metadata" poster="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80"><source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">Tu navegador no puede reproducir este video.</video><p class="small">Video de muestra alojado externamente; sustituye por un video propio relacionado con las actividades universitarias.</p></article>
+ </div>
+</section>
 
-  <script src="script.js"></script>
-</body>
-</html>
+<section id="acerca" class="blue-band"><div class="wrap two-col"><div><span class="eyebrow light">NUESTRA PROPUESTA</span><h2>Acerca de ESCIHU NOTICIAS</h2><p>ESCIHU NOTICIAS es un proyecto académico de periódico digital independiente, creado para practicar la organización, presentación y difusión responsable de información de interés universitario. No es un canal oficial de la institución ni sustituye sus comunicados.</p></div><div><h3>Nuestros principios</h3><ul><li>Claridad y buena ortografía.</li><li>Respeto a las personas y sus opiniones.</li><li>Verificación de datos y fuentes.</li><li>Uso responsable de imágenes y materiales.</li></ul></div></div></section>
+
+<section id="faq" class="wrap section"><span class="eyebrow">AYUDA</span><h2>Preguntas frecuentes</h2>
+<div class="accordion">
+ <details><summary>¿Qué es ESCIHU NOTICIAS?</summary><p>Es un periódico digital elaborado como proyecto académico para compartir contenidos de interés sobre aprendizaje, cultura, tecnología y comunidad.</p></details>
+ <details><summary>¿Es una página oficial de ESCIHU?</summary><p>No. Es un proyecto académico independiente y no representa ni sustituye los canales oficiales de la institución.</p></details>
+ <details><summary>¿Puedo enviar una noticia o propuesta?</summary><p>Sí. Puedes enviar una propuesta mediante el correo de contacto del proyecto. Incluye título, descripción, fecha, fuente y autorización para usar cualquier fotografía.</p></details>
+ <details><summary>¿Cómo se eligen los contenidos?</summary><p>Se priorizan temas de interés universitario, claridad, respeto, relevancia y posibilidad de verificar la información.</p></details>
+ <details><summary>¿Puedo reutilizar las imágenes?</summary><p>No necesariamente. Cada imagen conserva los derechos de su autor. Solicita autorización o utiliza materiales con licencia adecuada y atribución correspondiente.</p></details>
+ <details><summary>¿Con qué frecuencia se actualiza?</summary><p>La actualización depende del avance del proyecto y de la disponibilidad de contenidos verificados.</p></details>
+</div></section>
+
+<section id="privacidad" class="soft section"><div class="wrap legal"><span class="eyebrow">INFORMACIÓN LEGAL</span><h2>Política de privacidad</h2><p><b>Última actualización:</b> diciembre de 2026.</p><h3>1. Responsable del proyecto</h3><p>ESCIHU NOTICIAS es un proyecto académico independiente. Para consultas sobre esta página utiliza únicamente el correo de contacto que el administrador del proyecto haya confirmado y mantenga activo.</p><h3>2. Datos personales</h3><p>Este sitio es informativo y no solicita cuentas, contraseñas ni datos financieros. Si decides escribir al correo de contacto, los datos que incluyas serán utilizados únicamente para responder a tu mensaje y gestionar la colaboración solicitada.</p><h3>3. Cookies y servicios externos</h3><p>La página puede cargar imágenes y recursos multimedia desde servicios externos. Esos proveedores podrían recopilar datos técnicos conforme a sus propias políticas. Este proyecto no controla sus prácticas.</p><h3>4. Imágenes y colaboraciones</h3><p>No envíes información confidencial. Antes de publicar fotografías, nombres o testimonios se debe contar con el consentimiento de las personas involucradas, especialmente cuando sean menores de edad.</p><h3>5. Seguridad y cambios</h3><p>Se procura mantener el sitio actualizado, pero ningún medio de transmisión o almacenamiento es completamente infalible. Esta política puede modificarse cuando cambien las funciones del proyecto.</p></div></section>
+
+<section id="terminos" class="wrap section legal"><span class="eyebrow">INFORMACIÓN LEGAL</span><h2>Términos y condiciones</h2><p><b>Última actualización:</b> diciembre de 2026.</p><h3>1. Aceptación</h3><p>Al navegar por ESCIHU NOTICIAS aceptas utilizar este sitio de forma respetuosa y conforme a estos términos.</p><h3>2. Uso del contenido</h3><p>Los textos, fotografías, videos y demás materiales pertenecen a sus respectivos autores o titulares. No se permite copiarlos o distribuirlos sin autorización, salvo los usos permitidos por la legislación aplicable.</p><h3>3. Exactitud de la información</h3><p>El sitio tiene fines académicos e informativos. Los contenidos de muestra no deben considerarse comunicados oficiales. El lector debe verificar fechas, convocatorias y datos importantes con sus responsables.</p><h3>4. Conducta de los usuarios</h3><p>Las colaboraciones deben ser respetuosas, pertinentes y no contener material ilegal, discriminatorio, difamatorio o que infrinja derechos de terceros.</p><h3>5. Enlaces y disponibilidad</h3><p>Los recursos externos se ofrecen como referencia. No se garantiza su disponibilidad ni se asume responsabilidad por sus contenidos. El sitio puede modificarse o dejar de estar disponible temporalmente.</p><h3>6. Contacto</h3><p>Las dudas sobre estos términos pueden enviarse al correo de contacto que el administrador mantenga activo.</p></section>
+
+<section id="contacto" class="contact"><div class="wrap"><span class="eyebrow light">CONTACTO</span><h2>Conversemos</h2><p>Comparte ideas, sugerencias y propuestas para futuras publicaciones.</p><a class="btn btn-white" href="mailto:escihunoticias.proyecto@gmail.com?subject=Mensaje%20para%20ESCIHU%20NOTICIAS">escihunoticias.proyecto@gmail.com</a><p class="small">Dirección de correo de ejemplo: cámbiala por una cuenta real antes de publicar.</p></div></section>
+</main>
+<footer class="footer"><div class="wrap footer-inner"><div><b>ESCIHU NOTICIAS</b><p>La voz de nuestra comunidad universitaria.</p></div><div class="footer-links"><a href="#privacidad">Privacidad</a><a href="#terminos">Términos</a><a href="#faq">Preguntas frecuentes</a><a href="#inicio">Volver arriba ↑</a></div></div><p class="copyright">Proyecto académico independiente · 2026</p></footer>
+<script src="script.js"></script>
+</body></html>
